@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Campus Placement Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a class="brand" href="/">Campus Placement Portal</a>
+
+        <div>
+            <a href="/login">Student</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </nav>
+
+    <main>
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                <div class="flash">
+
+                    {% for m in messages %}
+                        <p>{{m}}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        Advanced Campus Placement System.
+    </footer>
+
+</body>
+
+</html>

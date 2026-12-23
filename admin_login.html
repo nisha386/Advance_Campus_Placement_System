@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form class="panel narrow" method="post">
+
+    <span class="tag">ADMIN</span>
+
+    <h1>Placement Officer Login</h1>
+
+    <label>Username</label>
+    <input name="username" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <button>Login</button>
+
+    <p class="small">Demo login: admin / admin123</p>
+
+</form>
+
+{% endblock %}

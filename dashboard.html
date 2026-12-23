@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<header class="pagehead">
+    <div>
+        <span class="tag">STUDENT DASHBOARD</span>
+        <h1>Welcome, {{student.name}} 👋</h1>
+        <p>{{student.department}} · CGPA {{student.cgpa}} · Class of {{student.year}}</p>
+    </div>
+
+    <a class="btn secondary" href="/logout">Logout</a>
+</header>
+
+<h2>Open opportunities</h2>
+
+<div class="cards">
+
+    {% for j in jobs %}
+
+    <article class="job">
+
+        <span class="tag">{{j.location}}</span>
+
+        <h3>{{j.title}}</h3>
+
+        <p class="company">{{j.company}}</p>
+
+        <p>{{j.description}}</p>
+
+        <div class="meta">
+            Minimum CGPA: {{j.min_cgpa}} · Deadline: {{j.deadline}}
+        </div>
+
+        {% if j.applied_status %}
+
+            <button disabled>Applied · {{j.applied_status}}</button>
+
+        {% else %}
+
+            <form method="post" action="/apply/{{j.id}}" enctype="multipart/form-data">
+
+                <label class="small">Resume PDF (optional)</label>
+
+                <input type="file" name="resume" accept="application/pdf">
+
+                <button>Apply now</button>
+
+            </form>
+
+        {% endif %}
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+<h2>My applications</h2>
+
+{% if apps %}
+
+    <div class="tablewrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Applied</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for a in apps %}
+
+                <tr>
+                    <td>{{a.company}}</td>
+                    <td>{{a.title}}</td>
+                    <td>{{a.created_at}}</td>
+                    <td>
+                        <span class="status">{{a.status}}</span>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% else %}
+
+    <p class="empty">You have not applied to any jobs yet.</p>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="auth">
+
+    <div class="intro">
+
+        <span class="tag">STUDENT PORTAL</span>
+
+        <h1>Your career starts here.</h1>
+
+        <p>
+            Explore opportunities, apply to companies and keep track of your placement journey.
+        </p>
+
+    </div>
+
+    <form class="panel" method="post">
+
+        <h2>Student Login</h2>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button>Login</button>
+
+        <p class="small">
+            New student? <a href="/register">Create account</a>
+        </p>
+
+    </form>
+
+</section>
+
+{% endblock %}

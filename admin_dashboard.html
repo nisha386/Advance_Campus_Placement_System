@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<header class="pagehead">
+    <div>
+        <span class="tag">ADMINISTRATION</span>
+        <h1>Placement management</h1>
+        <p>Manage recruitment activity across your campus.</p>
+    </div>
+
+    <a class="btn secondary" href="/admin/logout">Logout</a>
+</header>
+
+<div class="stats">
+    <div>
+        <small>Students</small>
+        <strong>{{counts.students}}</strong>
+    </div>
+
+    <div>
+        <small>Jobs</small>
+        <strong>{{counts.jobs}}</strong>
+    </div>
+
+    <div>
+        <small>Applications</small>
+        <strong>{{counts.applications}}</strong>
+    </div>
+
+    <div>
+        <small>Shortlisted</small>
+        <strong>{{counts.shortlisted}}</strong>
+    </div>
+</div>
+
+<section class="panel">
+    <h2>Add job opportunity</h2>
+
+    <form method="post" action="/admin/jobs/add" class="jobform">
+
+        <label>
+            Company
+            <input name="company" required>
+        </label>
+
+        <label>
+            Job title
+            <input name="title" required>
+        </label>
+
+        <label>
+            Minimum CGPA
+            <input type="number" name="min_cgpa" min="0" max="10" step="0.1" required>
+        </label>
+
+        <label>
+            Location
+            <input name="location" required>
+        </label>
+
+        <label>
+            Deadline
+            <input type="date" name="deadline" required>
+        </label>
+
+        <label>
+            Description
+            <textarea name="description" required></textarea>
+        </label>
+
+        <button>Add job</button>
+
+    </form>
+</section>
+
+<h2>Applications</h2>
+
+<div class="tablewrap">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Department</th>
+                <th>Company / Role</th>
+                <th>CGPA</th>
+                <th>Resume</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for a in apps %}
+
+            <tr>
+                <td>
+                    {{a.name}}
+                    <br>
+                    <small>{{a.email}}</small>
+                </td>
+
+                <td>{{a.department}}</td>
+
+                <td>
+                    {{a.company}}
+                    <br>
+                    <small>{{a.title}}</small>
+                </td>
+
+                <td>{{a.cgpa}}</td>
+
+                <td>
+                    {% if a.resume %}
+                        <a href="/admin/resume/{{a.resume}}">Download PDF</a>
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+
+                <td>
+                    <form class="inline" method="post" action="/admin/applications/status/{{a.id}}">
+
+                        <select name="status">
+
+                            {% for s in ['Pending','Shortlisted','Rejected','Selected'] %}
+
+                                <option {% if a.status == s %}selected{% endif %}>
+                                    {{s}}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button class="tiny">Save</button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<h2>Students registered</h2>
+
+<div class="tablewrap">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>CGPA</th>
+                <th>Year</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for s in students %}
+
+            <tr>
+                <td>{{s.name}}</td>
+                <td>{{s.email}}</td>
+                <td>{{s.department}}</td>
+                <td>{{s.cgpa}}</td>
+                <td>{{s.year}}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<h2>Job listings</h2>
+
+<div class="tablewrap">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>CGPA</th>
+                <th>Deadline</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for j in jobs %}
+
+            <tr>
+                <td>{{j.company}}</td>
+                <td>{{j.title}}</td>
+                <td>{{j.min_cgpa}}</td>
+                <td>{{j.deadline}}</td>
+
+                <td>
+                    <form method="post"
+                          action="/admin/jobs/delete/{{j.id}}"
+                          onsubmit="return confirm('Delete job and applications?')">
+
+                        <button class="danger tiny">Delete</button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
